@@ -6,7 +6,7 @@ import { useParams } from 'next/navigation'
 import { Text, TextTag, useTheme } from '@rafafborges/componentes'
 
 import { statusOf } from '@/comunication/api'
-import { LogFile, LogRequest, fileUrl, formatBytes, formatDateTime, listFiles, listRequests, statusLabel, zipUrl } from '@/comunication/requests'
+import { LogFile, LogRequest, fileUrl, formatBytes, formatDateTime, listFiles, listRequests, readErrorDetail, statusLabel, zipUrl } from '@/comunication/requests'
 import { useVisibleInterval } from '@/components/useInterval'
 
 const REFRESH_MS = 15_000
@@ -56,6 +56,8 @@ export default function RequestPage() {
   const text = { fontColor: config.fontColor, disabledFontColor: config.disabledFontColor }
   const card: React.CSSProperties = { backgroundColor: config.cardBackground, border: '1px solid ' + config.borderColor, borderRadius: '8px', padding: '1rem' }
 
+  const readError = request == null ? null : readErrorDetail(request)
+
   if (!validId)
     return <Text {...text}>Pedido inválido. <Link href="/requests" style={{ color: config.color }}>Voltar</Link></Text>
 
@@ -73,6 +75,7 @@ export default function RequestPage() {
           <dt>Usuário</dt><dd>{request.userId}</dd>
           <dt>Período</dt><dd>{request.from} a {request.to}</dd>
           <dt>Estado</dt><dd>{statusLabel(request)}</dd>
+          {readError != null && <><dt>⚠ Aviso do usuário</dt><dd>{readError}</dd></>}
           <dt>Criado em</dt><dd>{formatDateTime(request.createdAt)}</dd>
           <dt>Vence em</dt><dd>{formatDateTime(request.expiresAt)}</dd>
           {request.completedAt && <><dt>Respondido em</dt><dd>{formatDateTime(request.completedAt)}</dd></>}

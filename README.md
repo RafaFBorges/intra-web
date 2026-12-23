@@ -11,8 +11,8 @@ que chama a API e o intra. Os tokens ficam em cookies `HttpOnly` e nunca chegam 
 | Tela | O que faz |
 | --- | --- |
 | `/` | Login. Usuário sem papel de suporte é recusado (403) e a sessão aberta na API é encerrada |
-| `/requests` | Formulário de novo pedido (usuário + período) e lista dos pedidos recentes (atualiza a cada 30 s) |
-| `/requests/{id}` | Situação do pedido, arquivos recebidos, download individual e zip (atualiza a cada 15 s enquanto pendente) |
+| `/requests` | Formulário de novo pedido (usuário + período) e lista dos pedidos recentes (atualiza a cada 30 s); avisa quando o navegador do usuário não conseguiu ler os logs |
+| `/requests/{id}` | Situação do pedido, arquivos recebidos, download individual e zip (atualiza a cada 15 s enquanto pendente); mostra o motivo e a hora em que o navegador do usuário avisou que não conseguiu ler os logs |
 
 Rotas do BFF (`src/app/api`):
 
