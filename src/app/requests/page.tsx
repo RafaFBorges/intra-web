@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { StyledButton, StyledInput, Text, TextTag, useTheme } from '@rafafborges/componentes'
 
 import { statusOf } from '@/comunication/api'
-import { LogRequest, createRequest, formatDateTime, listRequests, statusLabel } from '@/comunication/requests'
+import { LogRequest, createRequest, formatDateTime, listRequests, readErrorLabel, statusLabel } from '@/comunication/requests'
 import { useVisibleInterval } from '@/components/useInterval'
 
 const REFRESH_MS = 30_000
@@ -110,17 +110,22 @@ export default function RequestsPage() {
               </tr>
             </thead>
             <tbody>
-              {requests.map(request =>
-                <tr key={request.id} style={{ borderBottom: '1px solid ' + config.borderColor }}>
+              {requests.map(request => {
+                const readError = readErrorLabel(request)
+
+                return <tr key={request.id} style={{ borderBottom: '1px solid ' + config.borderColor }}>
                   <td><Link href={`/requests/${request.id}`} style={{ color: config.color }}>{request.id.slice(0, 8)}</Link></td>
                   <td>{request.userId}</td>
                   <td>{request.from} a {request.to}</td>
-                  <td>{statusLabel(request)}</td>
+                  <td>
+                    {statusLabel(request)}
+                    {readError != null && <div title={readError}>⚠ Não conseguiu ler os logs</div>}
+                  </td>
                   <td>{request.fileCount}</td>
                   <td>{formatDateTime(request.createdAt)}</td>
                   <td>{formatDateTime(request.expiresAt)}</td>
                 </tr>
-              )}
+              })}
             </tbody>
           </table>
         </div>
